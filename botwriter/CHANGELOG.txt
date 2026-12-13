@@ -1,7 +1,16 @@
 BotWriter - Full Changelog
 ==========================
 
+= 3.6.1 =
+* Tested with WordPress 7.2.
+* FAQ blocks now show their heading in the same language as the article, generated together with the questions. FAQs created before this version keep the previous heading until they are regenerated.
+* Added the botwriter_seo_faq_heading filter to change or hide the FAQ heading.
+* Undo for the "Generate FAQ blocks" bulk action now also restores the FAQ heading.
+* Fixed generated articles being cut off when the text contained typographic quotation marks (for example German „…“).
+* Added an External Services section to the readme.
+
 = 3.6.0 =
+* Fixed Worker token parameter detection for OpenRouter's OpenAI-prefixed GPT-6 and reasoning models, preventing unsupported max_tokens errors.
 * Refreshed text and image model catalogs against provider documentation, with fast, economical defaults and automatic migration of obsolete selections. Existing active selections are preserved.
 * Added current model families including GPT-6, Claude 5.5, Gemini 3.8 Flash, Mistral Large 4, and Nano Banana 2.1.
 * Aligned model defaults and obsolete-model handling across WordPress settings, WooCommerce, SEO, Super Tasks, and the Worker service.

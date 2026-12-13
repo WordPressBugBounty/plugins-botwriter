@@ -3,8 +3,8 @@ Contributors: estebandezafra
 Donate link: https://wpbotwriter.com
 Tags: ai writer, auto blogging, wordpress ai, woocommerce ai, seo content generator
 Requires at least: 5.5
-Tested up to: 7.1
-Stable tag: 3.6.0
+Tested up to: 7.2
+Stable tag: 3.6.1
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -319,6 +319,31 @@ API keys may be transmitted securely to the BotWriter Worker service only to pro
 All external service usage is detailed in the "External Services" section below.
 
 
+== External Services ==
+
+This plugin relies on the BotWriter cloud service to generate content. It cannot generate text or images without it.
+
+**BotWriter cloud service (api.wpbotwriter.com)**
+
+* What it is: the service, operated by the plugin author, that queues AI generation requests, calls the AI provider you selected, generates or searches the featured image, and returns the result to your site.
+* When data is sent: when a task runs (scheduled or "Write Now"), when you use the WooCommerce AI optimizer, the editor assistant, SEO AI actions or image regeneration, and when the plugin pairs your site with the service before its first generation request.
+* What is sent: your site URL, the site_token that identifies your site, the plugin version, the task configuration and prompts (including source content you asked to rewrite, such as an RSS item or a product description), the selected provider and model, and the API keys of the providers needed for that request.
+* Generated images are downloaded from the same service.
+* Terms of service: https://wpbotwriter.com/service-terms.html
+* Privacy policy: https://wpbotwriter.com/privacy-policy.html
+
+**AI providers you configure**
+
+The BotWriter cloud service forwards your prompt and your API key to the provider you selected: OpenAI, Anthropic, Google Gemini, Mistral, Groq, OpenRouter, Fal.ai, Replicate, Stability AI or Cloudflare Workers AI. The plugin also contacts a provider directly when you press "Test" on an API key or model in Settings, and contacts OpenAI directly when you build the SEO embeddings index. Each provider processes the data under its own terms and privacy policy.
+
+**Stock photo banks**
+
+When the image provider is Stock Images, the BotWriter cloud service sends search keywords derived from the article to Pixabay, Pexels, Unsplash or Openverse.
+
+**Content sources you configure**
+
+RSS feeds and WordPress sites you add as sources are fetched from your own server.
+
 == Screenshots ==
 
 1. Add New AI Task 1/3.
@@ -327,10 +352,18 @@ All external service usage is detailed in the "External Services" section below.
 4. Add Tasks
 
 == Changelog ==
+= 3.6.1 =
+* Tested with WordPress 7.2.
+* FAQ blocks now show their heading in the same language as the article, generated together with the questions. FAQs created before this version keep the previous heading until they are regenerated.
+* Added the botwriter_seo_faq_heading filter to change or hide the FAQ heading.
+* Undo for the "Generate FAQ blocks" bulk action now also restores the FAQ heading.
+* Fixed generated articles being cut off when the text contained typographic quotation marks (for example German „…“).
+* Added an External Services section to the readme.
+
 = 3.6.0 =
 * Refreshed text and image model catalogs against provider documentation, with fast, economical defaults and automatic migration of obsolete selections. Existing active selections are preserved.
 * Added current model families including GPT-6, Claude 5.5, Gemini 3.8 Flash, Mistral Large 4, and Nano Banana 2.1.
 * Aligned model defaults and obsolete-model handling across WordPress settings, WooCommerce, SEO, Super Tasks, and the Worker service.
 * Updated GPT-6 and Claude request compatibility, provider model tests, and pricing summaries. Model tests now report empty responses as errors.
 
-Full changelog: [CHANGELOG.txt](CHANGELOG.txt)
+Full changelog: [CHANGELOG.txt](https://plugins.svn.wordpress.org/botwriter/trunk/CHANGELOG.txt)

@@ -75,7 +75,8 @@ function botwriter_seo_generate_faq_for_post($post_id) {
     if (function_exists('mb_substr')) { $body = mb_substr($body, 0, 4000, 'UTF-8'); }
 
     $prompt = "You are an SEO editor. Given the article below, generate between 4 and 6 question/answer pairs that are RELEVANT, NON-OBVIOUS and answer common doubts a reader of that article may have.\n"
-        . "Reply STRICTLY as a JSON object: {\"faqs\":[{\"q\":\"...\",\"a\":\"...\"}]}.\n"
+        . "Reply STRICTLY as a JSON object: {\"heading\":\"...\",\"faqs\":[{\"q\":\"...\",\"a\":\"...\"}]}.\n"
+        . "\"heading\" is a short section title meaning \"Frequently Asked Questions\", written in the language of the article.\n"
         . "Use the SAME LANGUAGE as the article. Each answer between 30 and 80 words. No markdown.\n\n"
         . "TITLE: " . $post->post_title . "\n\nCONTENT:\n" . $body;
 
@@ -121,6 +122,22 @@ function botwriter_seo_generate_faq_for_post($post_id) {
     }
     update_post_meta($post_id, '_botwriter_seo_faq', $clean);
     update_post_meta($post_id, '_botwriter_seo_faq_updated', time());
+
+    // Section heading in the article language, generated with the FAQs.
+    $heading = isset($data['heading']) && is_string($data['heading'])
+        ? sanitize_text_field($data['heading'])
+        : '';
+    if (function_exists('mb_substr')) {
+        $heading = mb_substr($heading, 0, 80, 'UTF-8');
+    } else {
+        $heading = substr($heading, 0, 80);
+    }
+    $heading = trim($heading);
+    if ($heading !== '') {
+        update_post_meta($post_id, '_botwriter_seo_faq_heading', $heading);
+    } else {
+        delete_post_meta($post_id, '_botwriter_seo_faq_heading');
+    }
     if (function_exists('botwriter_seo_compute_score')) {
         botwriter_seo_compute_score($post_id, true);
     }
@@ -160,8 +177,24 @@ add_filter('the_content', function ($content) {
     $faqs = get_post_meta($post_id, '_botwriter_seo_faq', true);
     if (!is_array($faqs) || empty($faqs)) { return $content; }
 
+    $heading = (string) get_post_meta($post_id, '_botwriter_seo_faq_heading', true);
+    if ($heading === '') {
+        // FAQs generated before headings were stored.
+        $heading = __('Frequently Asked Questions', 'botwriter');
+    }
+    /**
+     * Filters the heading shown above the BotWriter FAQ block.
+     * Return an empty string to hide the heading.
+     *
+     * @param string $heading Heading text.
+     * @param int    $post_id Post ID.
+     */
+    $heading = (string) apply_filters('botwriter_seo_faq_heading', $heading, $post_id);
+
     $html = '<section class="bw-seo-faq" itemscope itemtype="https://schema.org/FAQPage">';
-    $html .= '<h2>' . esc_html__('Frequently Asked Questions', 'botwriter') . '</h2>';
+    if ($heading !== '') {
+        $html .= '<h2>' . esc_html($heading) . '</h2>';
+    }
     foreach ($faqs as $f) {
         $html .= '<div class="bw-seo-faq-item" itemprop="mainEntity" itemscope itemtype="https://schema.org/Question">';
         $html .= '<h3 itemprop="name">' . wp_kses_post($f['q']) . '</h3>';

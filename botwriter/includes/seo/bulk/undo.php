@@ -360,6 +360,7 @@ function botwriter_seo_bulk_undo_capture_meta_snapshot($post_id, $action) {
             $snapshot['fields']['_botwriter_seo_faq'] = botwriter_seo_bulk_undo_post_meta_state($post_id, '_botwriter_seo_faq');
             $snapshot['fields']['_botwriter_seo_faq_updated'] = botwriter_seo_bulk_undo_post_meta_state($post_id, '_botwriter_seo_faq_updated');
             $snapshot['fields']['_botwriter_seo_faq_visible'] = botwriter_seo_bulk_undo_post_meta_state($post_id, '_botwriter_seo_faq_visible');
+            $snapshot['fields']['_botwriter_seo_faq_heading'] = botwriter_seo_bulk_undo_post_meta_state($post_id, '_botwriter_seo_faq_heading');
             break;
     }
 
@@ -1071,6 +1072,8 @@ function botwriter_seo_bulk_undo_field_meta($field) {
             return array(__('FAQ block', 'botwriter'), 'faq');
         case '_botwriter_seo_faq_visible':
             return array(__('FAQ visibility', 'botwriter'), 'text');
+        case '_botwriter_seo_faq_heading':
+            return array(__('FAQ heading', 'botwriter'), 'text');
         default:
             return array(ucwords(str_replace('_', ' ', (string) $field)), 'text');
     }
